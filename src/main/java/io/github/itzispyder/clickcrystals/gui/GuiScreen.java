@@ -134,7 +134,7 @@ public abstract class GuiScreen extends Screen implements Global {
     public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
         int mouseX = (int) click.x();
         int mouseY = (int) click.y();
-        int button = click.button();
+        int button = MouseButtons.fromSdl(click.button());
 
         for (int i = children.size() - 1; i >= 0; i--) {
             GuiElement child = children.get(i);
@@ -172,7 +172,7 @@ public abstract class GuiScreen extends Screen implements Global {
 
         int mouseX = (int) click.x();
         int mouseY = (int) click.y();
-        int button = click.button();
+        int button = MouseButtons.fromSdl(click.button());
 
         for (int i = children.size() - 1; i >= 0; i--) {
             GuiElement child = children.get(i);
@@ -194,7 +194,7 @@ public abstract class GuiScreen extends Screen implements Global {
         super.mouseDragged(click, offsetX, offsetY);
 
         for (MouseDragCallback callback : mouseDragListeners) {
-            callback.handleMouse(click.x(), click.y(), click.button(), offsetX, offsetY);
+            callback.handleMouse(click.x(), click.y(), MouseButtons.fromSdl(click.button()), offsetX, offsetY);
         }
 
         return true;
