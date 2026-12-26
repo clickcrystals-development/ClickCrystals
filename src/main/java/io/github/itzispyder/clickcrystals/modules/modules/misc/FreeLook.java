@@ -9,7 +9,6 @@ import io.github.itzispyder.clickcrystals.modules.settings.EnumSetting;
 import io.github.itzispyder.clickcrystals.modules.settings.SettingSection;
 import io.github.itzispyder.clickcrystals.util.minecraft.PlayerUtils;
 import net.minecraft.client.CameraType;
-import net.minecraft.util.Mth;
 
 public class FreeLook extends ListenerModule {
 
@@ -59,8 +58,8 @@ public class FreeLook extends ListenerModule {
 
     @EventHandler
     private void onTick(ClientTickEndEvent e) {
-        PlayerUtils.player().setXRot(Mth.clamp(PlayerUtils.player().getXRot(), freeLookPerspective.getVal() - 180, freeLookPerspective.getVal()));
-        cP = Mth.clamp(cP, freeLookPerspective.getVal() - 180, freeLookPerspective.getVal());
+        PlayerUtils.player().setXRot(Math.clamp(PlayerUtils.player().getXRot(), freeLookPerspective.getVal() - 180, freeLookPerspective.getVal()));
+        cP = Math.clamp(cP, freeLookPerspective.getVal() - 180, freeLookPerspective.getVal());
     }
 
     public enum POV {

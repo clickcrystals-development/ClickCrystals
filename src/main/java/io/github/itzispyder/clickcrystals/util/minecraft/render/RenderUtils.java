@@ -4,7 +4,7 @@ import io.github.itzispyder.clickcrystals.Global;
 import io.github.itzispyder.clickcrystals.gui.misc.Color;
 import io.github.itzispyder.clickcrystals.util.minecraft.render.states.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -201,7 +201,7 @@ public final class RenderUtils implements Global {
     // misc
 
     public static void drawTexture(GuiGraphicsExtractor context, Identifier texture, int x, int y, int w, int h) {
-        context.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, w, h, w, h);
+        context.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, w, h, w, h);
     }
 
     public static void drawRoundTexture(GuiGraphicsExtractor context, Identifier texture, int x, int y, int w, int h, int r) {

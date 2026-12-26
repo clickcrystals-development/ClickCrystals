@@ -1,7 +1,6 @@
 package io.github.itzispyder.clickcrystals.mixins;
 
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
@@ -9,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface AccessorHandledScreen {
 
     @Invoker("isHovering")
-    boolean isHovered(Slot slot, double mouseX, double mouseY);
+    boolean isHovered(int left, int top, int width, int height, double mouseX, double mouseY);
 }

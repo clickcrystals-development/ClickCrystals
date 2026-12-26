@@ -10,7 +10,7 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import io.github.itzispyder.clickcrystals.client.commands.Command;
 import io.github.itzispyder.clickcrystals.client.system.ClickCrystalsSystem;
 import io.github.itzispyder.clickcrystals.util.ArrayUtils;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 
 import java.util.Collection;
@@ -49,7 +49,7 @@ public class CommandArgumentType implements ArgumentType<Command> {
 
     @Override
     public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
-        return SharedSuggestionProvider.suggest(ArrayUtils.toNewList(system.commands().values(), Command::getName), builder);
+        return SuggestionContext.suggest(ArrayUtils.toNewList(system.commands().values(), Command::getName), builder);
     }
 
     @Override

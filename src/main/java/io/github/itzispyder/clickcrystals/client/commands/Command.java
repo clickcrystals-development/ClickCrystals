@@ -10,22 +10,17 @@ import io.github.itzispyder.clickcrystals.ClickCrystals;
 import io.github.itzispyder.clickcrystals.Global;
 import io.github.itzispyder.clickcrystals.util.StringUtils;
 import io.github.itzispyder.clickcrystals.util.minecraft.ChatUtils;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.Commands;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.registries.VanillaRegistries;
-import net.minecraft.server.permissions.PermissionSet;
 
 public abstract class Command implements Global {
 
     protected static final int COMMAND_FAIL = -1;
     protected static final int COMMAND_PASS = 0;
     protected static final int SINGLE_SUCCESS = 1;
-    public static final HolderLookup.Provider WRAPPER = VanillaRegistries.createWorldLookup();
-    public static final CommandBuildContext REGISTRY = Commands.createValidationContext(WRAPPER);
-    public static final CommandDispatcher<ClientSuggestionProvider> DISPATCHER = new CommandDispatcher<>();
-    public static final ClientSuggestionProvider SOURCE = new ClientSuggestionProvider(null, mc, PermissionSet.NO_PERMISSIONS);
+    public static final CommandBuildContext REGISTRY = Commands.createValidationContext();
+    public static final CommandDispatcher<ClientSuggestionContext> DISPATCHER = new CommandDispatcher<>();
 
     private final String name, description, usage;
     private final String[] aliases;
@@ -53,7 +48,7 @@ public abstract class Command implements Global {
         return aliases;
     }
 
-    public abstract void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder);
+    public abstract void build(LiteralArgumentBuilder<ClientSuggestionContext> builder);
 
     public void register() {
         registerToDispatcher(name);
@@ -63,21 +58,26 @@ public abstract class Command implements Global {
     }
 
     public void registerToDispatcher(String name) {
-        LiteralArgumentBuilder<ClientSuggestionProvider> builder = literal(name);
+        LiteralArgumentBuilder<ClientSuggestionContext> builder = literal(name);
         build(builder);
         DISPATCHER.register(builder);
     }
 
-    protected static LiteralArgumentBuilder<ClientSuggestionProvider> literal(String literal) {
+    protected static LiteralArgumentBuilder<ClientSuggestionContext> literal(String literal) {
         return LiteralArgumentBuilder.literal(literal);
     }
 
-    protected static <T> RequiredArgumentBuilder<ClientSuggestionProvider, T> argument(String name, ArgumentType<T> argument) {
+    protected static <T> RequiredArgumentBuilder<ClientSuggestionContext, T> argument(String name, ArgumentType<T> argument) {
         return RequiredArgumentBuilder.argument(name, argument);
     }
 
+    // needs a connection since 26.4, so it cannot be created once at startup
+    public static ClientSuggestionContext source() {
+        return (ClientSuggestionContext) mc.getConnection().getSuggestionsProvider();
+    }
+
     public static void dispatch(String line) throws CommandSyntaxException {
-        ParseResults<ClientSuggestionProvider> results = DISPATCHER.parse(line, SOURCE);
+        ParseResults<ClientSuggestionContext> results = DISPATCHER.parse(line, source());
         DISPATCHER.execute(results);
     }
 

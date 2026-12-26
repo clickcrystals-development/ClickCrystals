@@ -19,7 +19,7 @@ public abstract class AnimatedBase extends GuiScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
         boolean canAnimate = open ? canPlayOpenAnimation() : canPlayCloseAnimation();
         float scale = (float) animator.getAnimation();
 
@@ -33,7 +33,7 @@ public abstract class AnimatedBase extends GuiScreen {
             context.pose().scaleAround(scale, x, y);
         }
 
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
 
         if (canAnimate)
             context.pose().popMatrix();

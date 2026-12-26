@@ -21,7 +21,7 @@ public abstract class MixinCamera implements Global {
 
     @Unique private boolean bypassCameraClip;
 
-    @Inject(method = "getFluidInCamera", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "calculateFogType", at = @At("RETURN"), cancellable = true)
     public void getSubmersionType(CallbackInfoReturnable<FogType> cir) {
         if (Module.isEnabled(NoOverlay.class)) {
             cir.setReturnValue(FogType.NONE);

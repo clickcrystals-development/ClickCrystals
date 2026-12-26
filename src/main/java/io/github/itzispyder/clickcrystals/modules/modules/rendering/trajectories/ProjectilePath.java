@@ -93,7 +93,7 @@ public class ProjectilePath implements Global {
         FluidState state = world.getFluidState(BlockPos.containing(pos));
         Fluid fluid = state.getType();
 
-        if (fluid != Fluids.WATER && fluid != Fluids.FLOWING_WATER)
+        if (fluid != Fluids.WATER)
             return false;
         return MathUtils.floorDiff(pos.y) <= state.getOwnHeight();
     }

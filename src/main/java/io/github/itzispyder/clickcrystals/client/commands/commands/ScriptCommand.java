@@ -11,7 +11,7 @@ import io.github.itzispyder.clickcrystals.scripting.ClickScript;
 import io.github.itzispyder.clickcrystals.scripting.ScriptParser;
 import io.github.itzispyder.clickcrystals.scripting.syntax.logic.AsCmd;
 import io.github.itzispyder.clickcrystals.util.minecraft.ChatUtils;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
 import net.minecraft.world.entity.Entity;
 
 import java.io.File;
@@ -23,7 +23,7 @@ public class ScriptCommand extends Command {
     }
 
     @Override
-    public void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder) {
+    public void build(LiteralArgumentBuilder<ClientSuggestionContext> builder) {
         builder.executes(cxt -> {
                     system.scheduler.runDelayedTask(self -> {
                         BrowsingScreen.currentCategory = Categories.SCRIPTED;

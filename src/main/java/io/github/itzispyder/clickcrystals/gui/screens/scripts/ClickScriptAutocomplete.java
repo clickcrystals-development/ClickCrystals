@@ -17,7 +17,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.GameType;
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -334,7 +333,7 @@ public class ClickScriptAutocomplete implements Global {
         if (!visible || suggestions.isEmpty()) return;
 
         int popupH = suggestions.size() * ROW_H + PADDING * 2;
-        int px = Mth.clamp(cursorPixelX, scissorX, scissorX + scissorW - POPUP_W);
+        int px = Math.clamp(cursorPixelX, scissorX, scissorX + scissorW - POPUP_W);
         int py = cursorPixelY + ROW_H + 1;
 
         RenderUtils.fillRoundRect(context, px, py, POPUP_W, popupH, 3, COLOR_BG);

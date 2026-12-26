@@ -6,7 +6,7 @@ import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import io.github.itzispyder.clickcrystals.client.commands.Command;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
 
 import java.util.function.Consumer;
 
@@ -17,7 +17,7 @@ public class PixelArtCommand extends Command {
     }
 
     @Override
-    public void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder) {
+    public void build(LiteralArgumentBuilder<ClientSuggestionContext> builder) {
         builder.then(literal("cancel")
                         .executes(context -> {
                             if (PixelArtGenerator.isRunning()) {

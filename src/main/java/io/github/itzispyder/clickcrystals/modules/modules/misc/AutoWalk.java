@@ -35,7 +35,7 @@ public class AutoWalk extends ListenerModule {
     @EventHandler
     private void onKey(KeyPressEvent e) {
         if (e.isScreenNull()) {
-            KeyEvent input = new KeyEvent(e.getKeycode(), e.getScancode(), 0);
+            KeyEvent input = new KeyEvent(e.getKeycode(), e.getScancode(), 0, false);
             if (mc.options.keySprint.matches(input) ||
                     mc.options.keyUp.matches(input) ||
                     mc.options.keyDown.matches(input) ||

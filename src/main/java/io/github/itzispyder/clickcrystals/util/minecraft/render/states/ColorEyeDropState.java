@@ -1,10 +1,10 @@
 package io.github.itzispyder.clickcrystals.util.minecraft.render.states;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import io.github.itzispyder.clickcrystals.util.MathUtils;
 import io.github.itzispyder.clickcrystals.util.minecraft.render.RenderPipelines;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -14,14 +14,14 @@ import org.joml.Matrix3x2f;
 
 public class ColorEyeDropState implements GuiElementRenderState {
 
-    private final RenderPipeline pipeline;
+    private final GuiPipeline pipeline;
     private final TextureSetup texture;
     private final Matrix3x2f pose;
     public float x, y, w, h, r;
     public int color;
     private final ScreenRectangle scissor, bounds;
 
-    private ColorEyeDropState(RenderPipeline pipeline, TextureSetup texture, Matrix3x2f pose, float x, float y, float w, float h, float r, int color, ScreenRectangle scissor, ScreenRectangle bounds) {
+    private ColorEyeDropState(GuiPipeline pipeline, TextureSetup texture, Matrix3x2f pose, float x, float y, float w, float h, float r, int color, ScreenRectangle scissor, ScreenRectangle bounds) {
         this.pipeline = pipeline;
         this.texture = texture;
         this.pose = pose;
@@ -36,7 +36,7 @@ public class ColorEyeDropState implements GuiElementRenderState {
     }
 
     private ColorEyeDropState(Matrix3x2f pose, float x, float y, float w, float h, float r, int color, ScreenRectangle scissor) {
-        this(RenderPipelines.PIPELINE_QUADS, TextureSetup.noTexture(), pose,
+        this(RenderPipelines.GUI_QUADS, TextureSetup.noTexture(), pose,
                 x, y, w, h, (float) MathUtils.clamp(r, 0, Math.min(w, h) / 2),
                 color,
                 scissor,
@@ -83,7 +83,7 @@ public class ColorEyeDropState implements GuiElementRenderState {
     }
 
     @Override
-    public RenderPipeline pipeline() {
+    public GuiPipeline pipeline() {
         return pipeline;
     }
 

@@ -29,7 +29,7 @@ public class ConditionalHoveringOver implements Conditional, Global {
         Point cursor = InteractionUtils.getCursor();
 
         for (Slot slot : p.containerMenu.slots) {
-            if (!screen.isHovered(slot, cursor.x, cursor.y))
+            if (!screen.isHovered(slot.x, slot.y, 16, 16, cursor.x, cursor.y))
                 continue;
             ItemStack stack = slot.getItem();
             if (stack == null || !item.test(stack))

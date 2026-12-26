@@ -11,6 +11,7 @@ import io.github.itzispyder.clickcrystals.util.minecraft.PlayerUtils;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -70,7 +71,7 @@ public class SoundOnDeath extends ListenerModule {
     }
 
     private void playSound(SoundEvent soundEvent, float volume, float pitch) {
-        SoundInstance sound = SimpleSoundInstance.forUI(soundEvent, volume, pitch);
+        SoundInstance sound = SimpleSoundInstance.forUI(Holder.direct(soundEvent), volume, pitch);
         mc.getSoundManager().play(sound);
     }
 }

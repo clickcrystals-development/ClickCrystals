@@ -32,15 +32,15 @@ public abstract class MixinKeyboardHandlerHandler implements Global, AccessorKey
 
     @Override
     public void clickCrystals$pressKey(int key, int scan) {
-        keyPress(mc.getWindow().handle(), 1, new KeyEvent(key, scan, 0));
+        keyPress(mc.getWindow().handle(), 1, new KeyEvent(key, scan, 0, false));
         system.scheduler.runDelayedTask(self -> mc.execute(() -> {
-            keyPress(mc.getWindow().handle(), 0, new KeyEvent(key, scan, 0));
+            keyPress(mc.getWindow().handle(), 0, new KeyEvent(key, scan, 0, false));
         }), 50);
     }
 
     @Unique
     @Override
     public void clickCrystals$toggleKey(int key, int scan, boolean toggle) {
-        keyPress(mc.getWindow().handle(), toggle ? 1 : 0, new KeyEvent(key, scan, 0));
+        keyPress(mc.getWindow().handle(), toggle ? 1 : 0, new KeyEvent(key, scan, 0, false));
     }
 }

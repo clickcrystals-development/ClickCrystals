@@ -1,9 +1,9 @@
 package io.github.itzispyder.clickcrystals.util.minecraft.render.states;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import io.github.itzispyder.clickcrystals.util.minecraft.render.RenderPipelines;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -12,14 +12,14 @@ import org.joml.Matrix3x2f;
 
 public class QuadState implements GuiElementRenderState {
 
-    private final RenderPipeline pipeline;
+    private final GuiPipeline pipeline;
     private final TextureSetup texture;
     private final Matrix3x2f pose;
     public float x1, x2, x3, x4, y1, y2, y3, y4;
     public int color1, color2, color3, color4;
     private final ScreenRectangle scissor, bounds;
 
-    public QuadState(RenderPipeline pipeline, TextureSetup texture, Matrix3x2f pose, float x1, float y1, float x2, float y2, float x3, float y3, float x4, float y4, int color1, int color2, int color3, int color4, ScreenRectangle scissor, ScreenRectangle bounds) {
+    public QuadState(GuiPipeline pipeline, TextureSetup texture, Matrix3x2f pose, float x1, float y1, float x2, float y2, float x3, float y3, float x4, float y4, int color1, int color2, int color3, int color4, ScreenRectangle scissor, ScreenRectangle bounds) {
         this.pipeline = pipeline;
         this.texture = texture;
         this.pose = pose;
@@ -40,7 +40,7 @@ public class QuadState implements GuiElementRenderState {
     }
 
     public QuadState(Matrix3x2f pose, float x1, float y1, float x2, float y2, float x3, float y3, float x4, float y4, int color1, int color2, int color3, int color4, ScreenRectangle scissor) {
-        this(RenderPipelines.PIPELINE_QUADS, TextureSetup.noTexture(), pose,
+        this(RenderPipelines.GUI_QUADS, TextureSetup.noTexture(), pose,
                 x1, y1,
                 x2, y2,
                 x3, y3,
@@ -91,7 +91,7 @@ public class QuadState implements GuiElementRenderState {
     }
 
     @Override
-    public RenderPipeline pipeline() {
+    public GuiPipeline pipeline() {
         return pipeline;
     }
 

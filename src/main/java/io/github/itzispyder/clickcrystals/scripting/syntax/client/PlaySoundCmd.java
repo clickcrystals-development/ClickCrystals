@@ -5,6 +5,7 @@ import io.github.itzispyder.clickcrystals.scripting.ScriptCommand;
 import io.github.itzispyder.clickcrystals.scripting.ScriptParser;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 
 // @Format playsound stop
@@ -31,9 +32,9 @@ public class PlaySoundCmd extends ScriptCommand {
         SoundInstance sound;
 
         switch (args.getSize()) {
-            case 1 -> sound = SimpleSoundInstance.forUI(soundEvent, 1.0F);
-            case 2 -> sound = SimpleSoundInstance.forUI(soundEvent, 1.0F, args.get(1).toFloat());
-            case 3 -> sound = SimpleSoundInstance.forUI(soundEvent, args.get(2).toFloat(), args.get(1).toFloat());
+            case 1 -> sound = SimpleSoundInstance.forUI(Holder.direct(soundEvent));
+            case 2 -> sound = SimpleSoundInstance.forUI(Holder.direct(soundEvent), 1.0F, args.get(1).toFloat());
+            case 3 -> sound = SimpleSoundInstance.forUI(Holder.direct(soundEvent), args.get(2).toFloat(), args.get(1).toFloat());
             default -> throw new IllegalArgumentException("incorrect usage for playsound");
         }
 

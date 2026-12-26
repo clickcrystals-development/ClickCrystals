@@ -8,7 +8,7 @@ import io.github.itzispyder.clickcrystals.util.minecraft.render.states.SphereFil
 import io.github.itzispyder.clickcrystals.util.minecraft.render.states.SphereState;
 import io.github.itzispyder.clickcrystals.util.minecraft.render.states.SphereWireframeRenderState;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.joml.Quaternionf;
@@ -82,7 +82,7 @@ public class EntityIndicatorSimulationRenderer {
             size -= 2;
         }
 
-        context.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, size, size, size, size);
+        context.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, size, size, size, size);
     }
 
     private Vector3d polar2vector(float pitch, float yaw, float radius) {
