@@ -142,8 +142,8 @@ public class Keybind implements Global {
      * Converts a key code saved by a pre 26.3 build (GLFW) into the SDL scancode used since 26.3.
      */
     public static int fromLegacyKey(int glfwKey) {
-        if (glfwKey == NONE)
-            return NONE;
+        if (glfwKey < 32) // unbound, or already an SDL scancode because GLFW codes start at 32
+            return glfwKey;
 
         if (glfwKey >= 65 && glfwKey <= 90) // A-Z
             return InputConstants.KEY_A + (glfwKey - 65);
@@ -173,7 +173,7 @@ public class Keybind implements Global {
             case 92 -> InputConstants.KEY_BACKSLASH;
             case 93 -> InputConstants.KEY_RBRACKET;
             case 96 -> InputConstants.KEY_GRAVE;
-            case 256 -> InputConstants.KEY_ESCAPE;
+            case 256 -> NONE; // escape never fired and was shown as unbound
             case 257 -> InputConstants.KEY_RETURN;
             case 258 -> InputConstants.KEY_TAB;
             case 259 -> InputConstants.KEY_BACKSPACE;
