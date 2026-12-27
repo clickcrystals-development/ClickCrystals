@@ -26,6 +26,7 @@ public class ProfileManager  {
 
         Global.system.modules().values().forEach(m -> m.setEnabled(false, false));
         File file = new File(name);
+        Config.migrateLegacyKeybinds(file);
         Config config = JsonSerializable.load(file, Config.class, new Config(name));
         config.loadEntireConfig();
         profileConfig.currentConfig = setDefault ? null : file.getName().replace(".json", "");

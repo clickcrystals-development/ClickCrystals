@@ -171,7 +171,8 @@ public class Config implements JsonSerializable<Config>, Global {
     /**
      * Update fix for 26.3: keybinds used GLFW key codes before and use SDL scancodes now, so codes saved
      * by older versions are converted once, before any config is loaded. Called from ClickCrystals' static
-     * "provide update fixes here" block, right after the old folder has been renamed.
+     * "provide update fixes here" block, right after the old folder has been renamed. Profiles can also
+     * appear while the game runs, so ProfileManager converts them before switching.
      */
     public static void migrateLegacyKeybinds() {
         migrateLegacyKeybinds(new File(PATH_CONFIG));
@@ -182,8 +183,8 @@ public class Config implements JsonSerializable<Config>, Global {
                 migrateLegacyKeybinds(profile);
     }
 
-    private static void migrateLegacyKeybinds(File file) {
-        Config config = JsonSerializable.load(file, Config.class, new Config());
+    public static void migrateLegacyKeybinds(File file) {
+        Config config = JsonSerializable.load(file, Config.class, new Config(file.getPath()));
         if (config.keybindsMigrated) {
             return;
         }
