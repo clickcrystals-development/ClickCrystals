@@ -1,9 +1,11 @@
 package io.github.itzispyder.clickcrystals.mixins;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.itzispyder.clickcrystals.Global;
 import io.github.itzispyder.clickcrystals.events.events.client.MouseClickEvent;
 import io.github.itzispyder.clickcrystals.events.events.client.MouseScrollEvent;
 import io.github.itzispyder.clickcrystals.gui.ClickType;
+import io.github.itzispyder.clickcrystals.gui.MouseButtons;
 import io.github.itzispyder.clickcrystals.mixininterfaces.AccessorMouseHandler;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.input.MouseButtonInfo;
@@ -20,13 +22,13 @@ public abstract class MixinMouseHandlerHandler implements Global, AccessorMouseH
     @Shadow private double accumulatedDX;
     @Shadow private double xpos;
     @Shadow private double ypos;
-    @Shadow protected abstract void onButton(long window, MouseButtonInfo input, int action);
-    @Shadow protected abstract void onScroll(long window, double horizontal, double vertical);
+    @Shadow public abstract void onButton(long window, MouseButtonInfo input, int action);
+    @Shadow public abstract void onScroll(long window, double horizontal, double vertical);
 
     @Inject(method = "onButton", at = @At("HEAD"), cancellable = true)
     public void onButton(long window, MouseButtonInfo input, int action, CallbackInfo ci) {
         ClickType click = ClickType.of(action);
-        MouseClickEvent event = new MouseClickEvent(input.button(), click);
+        MouseClickEvent event = new MouseClickEvent(MouseButtons.fromSdl(input.button()), click);
         system.eventBus.passWithCallbackInfo(ci, event);
     }
 
@@ -37,7 +39,7 @@ public abstract class MixinMouseHandlerHandler implements Global, AccessorMouseH
     }
 
     @Inject(method = "turnPlayer", at = @At("HEAD"), cancellable = true)
-    public void onCursorPos(CallbackInfo ci) {
+    public void onCursorPos(double movement, CallbackInfo ci) {
         if (system.cameraRotator.isRunningTicket()) {
             accumulatedDY = accumulatedDX = 0;
             ci.cancel();
@@ -51,40 +53,40 @@ public abstract class MixinMouseHandlerHandler implements Global, AccessorMouseH
 
     @Override
     public void clickCrystals$toggleLeft(boolean toggle) {
-        onButton(mc.getWindow().handle(), new MouseButtonInfo(0, 0), toggle ? 1 : 0);
+        onButton(mc.getWindow().handle(), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0), toggle ? 1 : 0);
     }
 
     @Override
     public void clickCrystals$toggleRight(boolean toggle) {
-        onButton(mc.getWindow().handle(), new MouseButtonInfo(1, 0), toggle ? 1 : 0);
+        onButton(mc.getWindow().handle(), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_RIGHT, 0), toggle ? 1 : 0);
     }
 
     @Override
     public void clickCrystals$toggleMiddle(boolean toggle) {
-        onButton(mc.getWindow().handle(), new MouseButtonInfo(2, 0), toggle ? 1 : 0);
+        onButton(mc.getWindow().handle(), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_MIDDLE, 0), toggle ? 1 : 0);
     }
 
     @Override
     public void clickCrystals$leftClick() {
-        onButton(mc.getWindow().handle(), new MouseButtonInfo(0, 0), 1);
+        onButton(mc.getWindow().handle(), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0), 1);
         system.scheduler.runDelayedTask(self -> mc.execute(() -> {
-            onButton(mc.getWindow().handle(), new MouseButtonInfo(0, 0), 0);
+            onButton(mc.getWindow().handle(), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0), 0);
         }), 50);
     }
 
     @Override
     public void clickCrystals$rightClick() {
-        onButton(mc.getWindow().handle(), new MouseButtonInfo(1, 0), 1);
+        onButton(mc.getWindow().handle(), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_RIGHT, 0), 1);
         system.scheduler.runDelayedTask(self -> mc.execute(() -> {
-            onButton(mc.getWindow().handle(), new MouseButtonInfo(1, 0), 0);
+            onButton(mc.getWindow().handle(), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_RIGHT, 0), 0);
         }), 50);
     }
 
     @Override
     public void clickCrystals$middleClick() {
-        onButton(mc.getWindow().handle(), new MouseButtonInfo(2, 0), 1);
+        onButton(mc.getWindow().handle(), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_MIDDLE, 0), 1);
         system.scheduler.runDelayedTask(self -> mc.execute(() -> {
-            onButton(mc.getWindow().handle(), new MouseButtonInfo(2, 0), 0);
+            onButton(mc.getWindow().handle(), new MouseButtonInfo(InputConstants.MOUSE_BUTTON_MIDDLE, 0), 0);
         }), 50);
     }
 
