@@ -21,7 +21,7 @@ public abstract class MixinCamera implements Global {
 
     @Unique private boolean bypassCameraClip;
 
-    @Inject(method = "getFluidInCamera", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "calculateFogType", at = @At("RETURN"), cancellable = true)
     public void getSubmersionType(CallbackInfoReturnable<FogType> cir) {
         if (Module.isEnabled(NoOverlay.class)) {
             cir.setReturnValue(FogType.NONE);
@@ -57,7 +57,7 @@ public abstract class MixinCamera implements Global {
     }
 
     @Inject(method = "calculateFov", at = @At("RETURN"), cancellable = true)
-    public void getFov(CallbackInfoReturnable<Float> cir) {
+    public void getFov(float partialTicks, CallbackInfoReturnable<Float> cir) {
         Zoom zoom = Module.get(Zoom.class);
 
         if (zoom.isEnabled() && zoom.isZooming()) {

@@ -10,8 +10,11 @@ import io.github.itzispyder.clickcrystals.modules.settings.BooleanSetting;
 import io.github.itzispyder.clickcrystals.modules.settings.DoubleSetting;
 import io.github.itzispyder.clickcrystals.modules.settings.SettingSection;
 import io.github.itzispyder.clickcrystals.util.minecraft.ChatUtils;
+import io.github.itzispyder.clickcrystals.util.minecraft.PlayerUtils;
+import net.minecraft.network.protocol.game.ClientboundAddEntityMotionPacket;
 import net.minecraft.network.protocol.game.ClientboundExplodePacket;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
+import net.minecraft.world.phys.Vec3;
 
 public class AntiCrash extends Module implements Listener {
 
@@ -79,7 +82,7 @@ public class AntiCrash extends Module implements Listener {
     @EventHandler
     private void onReceiveParticle(PacketReceiveEvent e) {
         if (e.getPacket() instanceof ClientboundLevelParticlesPacket packet) {
-            int count = packet.getCount() - 1;
+            int count = packet.count() - 1;
             double maxCount = maxParticleAmount.getVal();
 
             if (count > maxCount) {
@@ -91,27 +94,23 @@ public class AntiCrash extends Module implements Listener {
             double x = packet.center().x();
             double y = packet.center().y();
             double z = packet.center().z();
-            double pX = 0;
-            double pY = 0;
-            double pZ = 0;
-            if (packet.playerKnockback().isPresent()) {
-                pX = packet.playerKnockback().get().x;
-                pY = packet.playerKnockback().get().y;
-                pZ = packet.playerKnockback().get().z;
-            }
 
             int oob = OUT_OF_BOUNDS;
 
-            double speed = Math.abs(pX) + Math.abs(pY) + Math.abs(pZ);
+            if (Math.abs(x) >= oob || Math.abs(y) >= oob || Math.abs(z) >= oob) {
+                e.cancel();
+                flag("§bLAG DETECTED: Explosion spawned with bounds §7(" + x + ", " + y + ", " + z + ")§b, out of bounds of §7" + oob + "§b!");
+            }
+        }
+        // explosions push the player with their own packet since 26.4
+        else if (e.getPacket() instanceof ClientboundAddEntityMotionPacket packet && PlayerUtils.valid() && packet.id() == PlayerUtils.player().getId()) {
+            Vec3 impulse = packet.impulse();
+            double speed = Math.abs(impulse.x) + Math.abs(impulse.y) + Math.abs(impulse.z);
             double maxSpeed = maxExplosionsPlayerVelocity.getVal();
 
             if (speed > maxSpeed) {
                 e.cancel();
                 flag("§bLAG DETECTED: Explosion spawned with player-speed §7" + speed + "§b, max §7" + maxSpeed + "§b!");
-            }
-            if (Math.abs(x) >= oob || Math.abs(y) >= oob || Math.abs(z) >= oob) {
-                e.cancel();
-                flag("§bLAG DETECTED: Explosion spawned with bounds §7(" + x + ", " + y + ", " + z + ")§b, out of bounds of §7" + oob + "§b!");
             }
         }
     }

@@ -5,6 +5,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundManager;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -66,7 +67,7 @@ public final class ChatUtils implements Global {
     public static void pingPlayer() {
         SoundManager sm = mc.getSoundManager();
         SoundEvent event = SoundEvents.EXPERIENCE_ORB_PICKUP;
-        SoundInstance sound = SimpleSoundInstance.forUI(event, 10.0F, 0.1F);
+        SoundInstance sound = SimpleSoundInstance.forUI(Holder.direct(event), 10.0F, 0.1F);
         mc.execute(() -> sm.play(sound));
     }
 

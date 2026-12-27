@@ -16,11 +16,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(KeyboardHandler.class)
 public abstract class MixinKeyboardHandlerHandler implements Global, AccessorKeyboardHandler {
 
-    @Shadow protected abstract void keyPress(long window, int action, KeyEvent input);
+    @Shadow public abstract void keyPress(long window, int action, KeyEvent input);
 
     @Inject(method = "keyPress", at = @At("HEAD"), cancellable = true)
     public void onKeyPress(long window, int action, KeyEvent input, CallbackInfo ci) {
-        this.handleKeyPress(input.key(), input.scancode(), action, ci);
+        this.handleKeyPress(input.key(), input.keycode(), action, ci);
     }
 
     @Unique
@@ -32,15 +32,15 @@ public abstract class MixinKeyboardHandlerHandler implements Global, AccessorKey
 
     @Override
     public void clickCrystals$pressKey(int key, int scan) {
-        keyPress(mc.getWindow().handle(), 1, new KeyEvent(key, scan, 0));
+        keyPress(mc.getWindow().handle(), 1, new KeyEvent(key, scan, 0, false));
         system.scheduler.runDelayedTask(self -> mc.execute(() -> {
-            keyPress(mc.getWindow().handle(), 0, new KeyEvent(key, scan, 0));
+            keyPress(mc.getWindow().handle(), 0, new KeyEvent(key, scan, 0, false));
         }), 50);
     }
 
     @Unique
     @Override
     public void clickCrystals$toggleKey(int key, int scan, boolean toggle) {
-        keyPress(mc.getWindow().handle(), toggle ? 1 : 0, new KeyEvent(key, scan, 0));
+        keyPress(mc.getWindow().handle(), toggle ? 1 : 0, new KeyEvent(key, scan, 0, false));
     }
 }

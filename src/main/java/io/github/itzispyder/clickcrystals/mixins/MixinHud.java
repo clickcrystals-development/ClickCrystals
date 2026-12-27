@@ -6,7 +6,6 @@ import io.github.itzispyder.clickcrystals.modules.modules.rendering.HealthAsBar;
 import io.github.itzispyder.clickcrystals.modules.modules.rendering.NoOverlay;
 import io.github.itzispyder.clickcrystals.modules.modules.rendering.NoScoreboard;
 import io.github.itzispyder.clickcrystals.util.minecraft.PlayerUtils;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -24,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 @Mixin(Hud.class)
 public abstract class MixinHud implements Global {
 
-    @ModifyArgs(method = "extractArmor", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+    @ModifyArgs(method = "extractArmor", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private static void renderArmor(Args args) {
         if (Module.isEnabled(HealthAsBar.class))
             args.set(3, Minecraft.getInstance().getWindow().getGuiScaledHeight() - 50);
@@ -68,10 +67,10 @@ public abstract class MixinHud implements Global {
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    public void renderHuds(GuiGraphicsExtractor context, DeltaTracker tickCounter, CallbackInfo ci) {
+    public void renderHuds(GuiGraphicsExtractor context, CallbackInfo ci) {
         if (PlayerUtils.invalid()) return;
 
         for (var hud : system.huds().values())
-            if (hud.canRender()) hud.render(context, tickCounter.getGameTimeDeltaPartialTick(true));
+            if (hud.canRender()) hud.render(context, context.deltaTracker().getGameTimeDeltaPartialTick(true));
     }
 }

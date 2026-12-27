@@ -34,7 +34,7 @@ public class BanScreen extends GuiScreen {
     @Override
     public void baseRender(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         if (PlayerUtils.invalid()) {
-            this.extractPanorama(context, delta);
+            this.extractPanorama(context);
         }
         this.extractBlurredBackground(context);
         this.extractMenuBackground(context);

@@ -163,7 +163,8 @@ public final class InteractionUtils implements Global {
     }
 
     public static Point getCursor() {
-        return new Point((int)GuiCursor.getCursorX(mc.mouseHandler.xpos()), (int)GuiCursor.getCursorY(mc.mouseHandler.ypos()));
+        AccessorMouseHandler mouse = (AccessorMouseHandler) mc.mouseHandler;
+        return new Point((int)GuiCursor.getCursorX(mouse.clickCrystals$getCursorX()), (int)GuiCursor.getCursorY(mouse.clickCrystals$getCursorY()));
     }
 
     public static void leftClick() {

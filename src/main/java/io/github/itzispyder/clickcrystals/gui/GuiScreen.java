@@ -11,13 +11,13 @@ import io.github.itzispyder.clickcrystals.util.minecraft.PlayerUtils;
 import io.github.itzispyder.clickcrystals.util.minecraft.render.RenderUtils;
 import io.github.itzispyder.clickcrystals.util.misc.Pair;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.ConcurrentModificationException;
@@ -68,7 +68,11 @@ public abstract class GuiScreen extends Screen implements Global {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float delta = context.partialTicks();
+
         if (selected != null && selected.isDraggable()) {
             int dx = mouseX - cursor.left;
             int dy = mouseY - cursor.right;
@@ -77,7 +81,7 @@ public abstract class GuiScreen extends Screen implements Global {
             this.cursor = Pair.of(mouseX, mouseY);
         }
 
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
         this.baseRender(context, mouseX, mouseY, delta);
 
         try {
@@ -111,13 +115,13 @@ public abstract class GuiScreen extends Screen implements Global {
 
     public void renderOpaqueBackground(GuiGraphicsExtractor context) {
         if (PlayerUtils.invalid()) {
-            extractPanorama(context,mc.getDeltaTracker().getGameTimeDeltaPartialTick(true));
-            context.blit(RenderPipelines.GUI_TEXTURED, Tex.Defaults.OPTIONS_BACKGROUND, 0, 0, 0, 0.0F, 0, this.width, this.height, 32, 32);
+            extractPanorama(context);
+            context.blit(GuiPipeline.TEXTURED, Tex.Defaults.OPTIONS_BACKGROUND, 0, 0, 0, 0.0F, 0, this.width, this.height, 32, 32);
         }
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
 
     }
 
@@ -134,7 +138,7 @@ public abstract class GuiScreen extends Screen implements Global {
     public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
         int mouseX = (int) click.x();
         int mouseY = (int) click.y();
-        int button = click.button();
+        int button = MouseButtons.fromSdl(click.button());
 
         for (int i = children.size() - 1; i >= 0; i--) {
             GuiElement child = children.get(i);
@@ -172,7 +176,7 @@ public abstract class GuiScreen extends Screen implements Global {
 
         int mouseX = (int) click.x();
         int mouseY = (int) click.y();
-        int button = click.button();
+        int button = MouseButtons.fromSdl(click.button());
 
         for (int i = children.size() - 1; i >= 0; i--) {
             GuiElement child = children.get(i);
@@ -194,7 +198,7 @@ public abstract class GuiScreen extends Screen implements Global {
         super.mouseDragged(click, offsetX, offsetY);
 
         for (MouseDragCallback callback : mouseDragListeners) {
-            callback.handleMouse(click.x(), click.y(), click.button(), offsetX, offsetY);
+            callback.handleMouse(click.x(), click.y(), MouseButtons.fromSdl(click.button()), offsetX, offsetY);
         }
 
         return true;
@@ -235,16 +239,16 @@ public abstract class GuiScreen extends Screen implements Global {
     @Override
     public boolean keyPressed(KeyEvent input) {
         int keyCode = input.input();
-        int scanCode = input.scancode();
+        int scanCode = input.keycode();
         int modifiers = input.modifiers();
 
-        if (keyCode == GLFW.GLFW_KEY_LEFT_SHIFT || keyCode == GLFW.GLFW_KEY_RIGHT_SHIFT) {
+        if (keyCode == InputConstants.KEY_LSHIFT || keyCode == InputConstants.KEY_RSHIFT) {
             this.shiftKeyPressed = true;
         }
-        else if (keyCode == GLFW.GLFW_KEY_LEFT_ALT || keyCode == GLFW.GLFW_KEY_RIGHT_ALT) {
+        else if (keyCode == InputConstants.KEY_LALT || keyCode == InputConstants.KEY_RALT) {
             this.altKeyPressed = true;
         }
-        else if (keyCode == GLFW.GLFW_KEY_LEFT_CONTROL || keyCode == GLFW.GLFW_KEY_RIGHT_CONTROL) {
+        else if (keyCode == InputConstants.KEY_LCONTROL || keyCode == InputConstants.KEY_RCONTROL) {
             this.ctrlKeyPressed = true;
         }
 
@@ -262,16 +266,16 @@ public abstract class GuiScreen extends Screen implements Global {
     @Override
     public boolean keyReleased(KeyEvent input) {
         int keyCode = input.input();
-        int scanCode = input.scancode();
+        int scanCode = input.keycode();
         int modifiers = input.modifiers();
 
-        if (keyCode == GLFW.GLFW_KEY_LEFT_SHIFT || keyCode == GLFW.GLFW_KEY_RIGHT_SHIFT) {
+        if (keyCode == InputConstants.KEY_LSHIFT || keyCode == InputConstants.KEY_RSHIFT) {
             this.shiftKeyPressed = false;
         }
-        else if (keyCode == GLFW.GLFW_KEY_LEFT_ALT || keyCode == GLFW.GLFW_KEY_RIGHT_ALT) {
+        else if (keyCode == InputConstants.KEY_LALT || keyCode == InputConstants.KEY_RALT) {
             this.altKeyPressed = false;
         }
-        else if (keyCode == GLFW.GLFW_KEY_LEFT_CONTROL || keyCode == GLFW.GLFW_KEY_RIGHT_CONTROL) {
+        else if (keyCode == InputConstants.KEY_LCONTROL || keyCode == InputConstants.KEY_RCONTROL) {
             this.ctrlKeyPressed = false;
         }
 

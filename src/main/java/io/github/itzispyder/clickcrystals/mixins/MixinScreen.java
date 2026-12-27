@@ -27,7 +27,7 @@ public abstract class MixinScreen implements Global {
     }
 
     @Inject(method = "extractTransparentBackground", at = @At("HEAD"), cancellable = true)
-    private void renderInGameBackground(CallbackInfo info) {
+    private void renderInGameBackground(GuiGraphicsExtractor context, CallbackInfo info) {
         NoGuiBackground gui = Module.get(NoGuiBackground.class);
         if (gui.isEnabled() && gui.noOverlay.getVal()) {
             info.cancel();
@@ -35,7 +35,7 @@ public abstract class MixinScreen implements Global {
     }
 
     @Inject(at = @At("HEAD"), method = "extractBackground", cancellable = true)
-    public void onRenderBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
+    public void onRenderBackground(GuiGraphicsExtractor context, CallbackInfo ci) {
         NoGuiBackground gui = Module.get(NoGuiBackground.class);
         if (gui.isEnabled() && mc.level != null) {
             ci.cancel();

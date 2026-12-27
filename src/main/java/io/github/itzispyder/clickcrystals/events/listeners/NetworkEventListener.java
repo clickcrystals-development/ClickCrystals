@@ -20,7 +20,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.common.ClientboundDisconnectPacket;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
-import net.minecraft.network.protocol.login.ClientboundHelloPacket;
+import net.minecraft.network.protocol.login.ClientboundKeyPacket;
 import net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket;
 import net.minecraft.network.protocol.login.ServerboundHelloPacket;
 import net.minecraft.network.protocol.login.ServerboundKeyPacket;
@@ -129,7 +129,7 @@ public class NetworkEventListener implements Listener {
 
     private void handlePixelArtStop(PacketReceiveEvent e) {
         Packet<?> p = e.getPacket();
-        if (p instanceof ClientboundDisconnectPacket || p instanceof ClientboundHelloPacket) {
+        if (p instanceof ClientboundDisconnectPacket || p instanceof ClientboundKeyPacket) {
             PixelArtGenerator.cancel();
         }
     }

@@ -2,9 +2,8 @@ package io.github.itzispyder.clickcrystals.util.minecraft.render;
 
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.FilterMode;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
-import net.minecraft.client.renderer.rendertype.OutputTarget;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
@@ -26,17 +25,15 @@ public class RenderLayers {
     public static final RenderType LINES_CULL;
 
     private static RenderSetup emptyParams(RenderPipeline pipeline) {
-        return RenderSetup.builder(pipeline)
+        return RenderSetup.nonOitBuilder(pipeline)
                 .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-                .setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
                 .createRenderSetup();
     }
 
     private static RenderSetup textureParams(RenderPipeline pipeline, Identifier id) {
-        return RenderSetup.builder(pipeline)
+        return RenderSetup.nonOitBuilder(pipeline)
                 .withTexture("Sampler0", id, () -> RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST))
                 .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-                .setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
                 .createRenderSetup();
     }
 

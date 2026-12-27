@@ -3,7 +3,7 @@ package io.github.itzispyder.clickcrystals.client.commands.commands;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import io.github.itzispyder.clickcrystals.client.commands.Command;
 import io.github.itzispyder.clickcrystals.util.minecraft.ChatUtils;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
 
 public class GmspCommand extends Command {
 
@@ -12,7 +12,7 @@ public class GmspCommand extends Command {
     }
 
     @Override
-    public void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder) {
+    public void build(LiteralArgumentBuilder<ClientSuggestionContext> builder) {
         builder.executes(context -> {
             ChatUtils.sendChatCommand("gamemode spectator");
             return SINGLE_SUCCESS;

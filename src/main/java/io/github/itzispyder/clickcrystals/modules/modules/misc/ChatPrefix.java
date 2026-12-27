@@ -12,6 +12,7 @@ import io.github.itzispyder.clickcrystals.util.StringUtils;
 import io.github.itzispyder.clickcrystals.util.minecraft.PlayerUtils;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 
 import java.util.HashMap;
@@ -120,7 +121,7 @@ public class ChatPrefix extends Module implements Listener {
     public void ping() {
         double v = mentionsVolume.getVal();
         double p = mentionsPitch.getVal();
-        SoundInstance si = SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, (float)p, (float)v);
+        SoundInstance si = SimpleSoundInstance.forUI(Holder.direct(SoundEvents.EXPERIENCE_ORB_PICKUP), (float)p, (float)v);
         mc.getSoundManager().play(si);
     }
 

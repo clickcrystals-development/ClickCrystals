@@ -9,7 +9,7 @@ import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import io.github.itzispyder.clickcrystals.util.minecraft.PlayerUtils;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 
 import java.util.Collection;
@@ -47,7 +47,7 @@ public class PlayerArgumentType implements ArgumentType<PlayerInfo> {
     @Override
     public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
         List<String> list = PlayerUtils.player().connection.getOnlinePlayers().stream().map(entry -> entry.getProfile().name()).toList();
-        return SharedSuggestionProvider.suggest(list, builder);
+        return SuggestionContext.suggest(list, builder);
     }
 
     @Override

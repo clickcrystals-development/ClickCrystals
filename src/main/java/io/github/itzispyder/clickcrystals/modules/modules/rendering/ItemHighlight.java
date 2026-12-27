@@ -75,7 +75,7 @@ public class ItemHighlight extends ListenerModule {
 
         RenderUtils.fillRect(
                 e.getGuiGraphicsExtractor(),
-                e.getSlotX(), e.getSlotY(), 16, 16,
+                e.getX(), e.getY(), 16, 16,
                 getRarityColor(item.getRarity())
         );
     }

@@ -7,7 +7,7 @@ import io.github.itzispyder.clickcrystals.client.commands.arguments.ProfileArgum
 import io.github.itzispyder.clickcrystals.gui.screens.profiles.ProfilesScreen;
 import io.github.itzispyder.clickcrystals.util.ArrayUtils;
 import io.github.itzispyder.clickcrystals.util.minecraft.ChatUtils;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
 
 import java.util.Arrays;
 import java.util.List;
@@ -19,7 +19,7 @@ public class ProfileCommand extends Command {
     }
 
     @Override
-    public void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder) {
+    public void build(LiteralArgumentBuilder<ClientSuggestionContext> builder) {
         builder.executes(cxt -> {
                     system.scheduler.runDelayedTask(self -> {
                         mc.execute(() -> mc.gui.setScreen(new ProfilesScreen()));

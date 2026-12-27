@@ -17,4 +17,14 @@ public interface AccessorMouseHandler {
     void clickCrystals$toggleRight(boolean toggle);
 
     void clickCrystals$toggleMiddle(boolean toggle);
+
+    double clickCrystals$getCursorX();
+
+    double clickCrystals$getCursorY();
+
+    boolean clickCrystals$isLeftPressed();
+
+    boolean clickCrystals$isRightPressed();
+
+    boolean clickCrystals$isMiddlePressed();
 }
